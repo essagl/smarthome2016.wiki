@@ -1,91 +1,14 @@
 The server configuration file smarthome.yml must be passed to the server application as the last parameter.
 The following configuration properties are supported:
 
-# service to interact with the smarthome board
-boardServiceClass: org.openhpi.smarthome2016.ServiceMockImpl
-# a mock implementation of the board service which simulates the presence of the circuit board. This setting is used to develop server characteristics on a PC without GPIO or SPI capabilities, but with the ability to run a full fledged IDE like Eclipse or Idea. This makes the development much easier and faster.
-boardServiceClass: org.openhpi.smarthome2016.ServiceImpl
-# switch to the real implementation when running the server application on a raspberry pi with the board attached.
+service to interact with the smarthome board
+**boardServiceClass: org.openhpi.smarthome2016.ServiceMockImpl**
+a mock implementation of the board service which simulates the presence of the circuit board. This setting is used to develop server characteristics on a PC without GPIO or SPI capabilities, but with the ability to run a full fledged IDE like Eclipse or Idea. This makes the development much easier and faster.
+**boardServiceClass: org.openhpi.smarthome2016.ServiceImpl**
+switch to the real implementation when running the server application on a raspberry pi with the board attached.
 
+Database settings. A database is used to store user and role data besides the board data which are collected every hour, or when a button or switch changes it's state. In case of default embedded H2 database the URL includes the information where the database file is stored. 
+**url: jdbc:h2:./target/smarthome**
 
-# Database settings.
-database:
+The server section configures server parameters like port, or the keystore location for running as secured server.
 
-  # the name of your JDBC driver
-  driverClass: org.h2.Driver
-
-  # the username
-  user: sa
-
-  # the password
-  password: sa
-
-  # the JDBC URL
-  url: jdbc:h2:./target/smarthome
-
-# use the simple server factory if you only want to run on a single port
-#server:
-#  type: simple
-#  connector:
-#    type: http
-#    port: 8080
-
-server:
-#  softNofileLimit: 1000
-#  hardNofileLimit: 1000
-  applicationConnectors:
-    - type: http
-      port: 9080
-    - type: https
-      port: 9443
-      keyStorePath: example.keystore
-      keyStorePassword: example
-      validateCerts: false
-      validatePeers: false
-
-
-  adminConnectors:
-    - type: http
-      port: 9081
-    - type: https
-      port: 9444
-      keyStorePath: example.keystore
-      keyStorePassword: example
-      validateCerts: false
-      validatePeers: false
-
-
-# Logging settings.
-logging:
-
-  # The default level of all loggers. Can be OFF, ERROR, WARN, INFO, DEBUG, TRACE, or ALL.
-  level: INFO
-
-  # Logger-specific levels.
-  loggers:
-
-    # Sets the level for 'org.openhapi.smarthome2016.server' to DEBUG.
-    org.openhapi.smarthome2016.server: DEBUG
-
-
-# Logback's Time Based Rolling Policy - archivedLogFilenamePattern: /tmp/application-%d{yyyy-MM-dd}.log.gz
-# Logback's Size and Time Based Rolling Policy -  archivedLogFilenamePattern: /tmp/application-%d{yyyy-MM-dd}-%i.log.gz
-# Logback's Fixed Window Rolling Policy -  archivedLogFilenamePattern: /tmp/application-%i.log.gz
-
-  appenders:
-    - type: console
-    - type: file
-      threshold: INFO
-      logFormat: "%-6level [%d{HH:mm:ss.SSS}] [%t] %logger{5} - %X{code} %msg %n"
-      currentLogFilename: /tmp/application.log
-      archivedLogFilenamePattern: /tmp/application-%d{yyyy-MM-dd}-%i.log.gz
-      archivedFileCount: 7
-      timeZone: UTC
-      maxFileSize: 10MB
-
-
-# a comma separated string of the packages that contain your @Api annotated resources
-swagger:
-  resourcePackage: org.openhapi.smarthome2016.server.resources
-  title: Smarthome server
-  description: Client for controlling the Smarthome server board.
