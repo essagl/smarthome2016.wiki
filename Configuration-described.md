@@ -15,4 +15,4 @@ The server section configures server parameters like port, or the keystore locat
 ____
 
 **Calibration**
-To calibrate the board crate a mcp3008.properties file in the root directory, with a property vRef. The value is equivalent to the boards voltage. Adjust with values between 3.20 and 3.30 (e.g. vRef = 3.25) and restart the Server.
+To calibrate the board create a mcp3008.properties file in the root directory, with a property vRef. The value is equivalent to the boards voltage. Adjust with values between 3.20 and 3.30 (e.g. vRef = 3.25) and restart the Server.
