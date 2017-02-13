@@ -12,3 +12,6 @@ Database settings. A database is used to store user and role data besides the bo
 
 The server section configures server parameters like port, or the keystore location for running as secured server.
 
+____
+
+**Calibration
